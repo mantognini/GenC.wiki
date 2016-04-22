@@ -1,9 +1,8 @@
 ## From Scala to C with Safe I/Os
 
 This will add support for the following features:
- - [ ] Basic ASCII character & string literal -- no manipulation of string at this stage.
+ - [x] Basic ASCII character & string literal -- no manipulation of string at this stage.
     - [x] See [this SO question](http://stackoverflow.com/questions/9970295/life-time-of-string-literal-in-c) for lifetime of string literals.
-    - [ ] TODO: document this.
  - [x] Facility to manually define C code implementation for a given Scala function or type.
     - [x] Case class can be mapped with `@cCode.typedef(alias[, include])`;
     - [x] Function can be mapped with `@cCode.function(code[, includes])`;
