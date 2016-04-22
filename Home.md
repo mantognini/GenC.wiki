@@ -31,4 +31,5 @@ This will add support for the following features:
     - [ ] `scanf` for char
     - [ ] ~~`scanf` for string~~ (when string operations are implemented)
  - [ ] A testing suite for I/O's.
+ - [ ] Consider binary I/O's as well.
  - [ ] Update the documentation
