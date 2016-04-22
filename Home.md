@@ -9,13 +9,13 @@ This will add support for the following features:
  - [ ] Improve translation of identifiers in C:
     - [ ] avoiding generated postfixes (e.g. `$0`) for functions and types at least in order to use them in manual C implementation; this means we have to check for uniques of names in the Scala code, at least.
     - [ ] for ambiguous names (e.g. function overloads) the `$` dollar sign should be changed to something else as it's not C99 compliant (but many compilers support it).
- - [ ] Basic Scala API to write basic types to files with a corresponding C implementation, following the C99 API
+ - [x] Basic Scala API to write basic types to files with a corresponding C implementation, following the C99 API
     - [x] `fopen`
     - [x] `fclose`
     - [x] `isOpen` (for error checking)
     - [x] `fprintf` for int32
-    - [ ] `fprintf` for char
-    - [ ] `fprintf` for string
+    - [x] `fprintf` for char
+    - [x] `fprintf` for string
  - [ ] Basic Scala API to read basic types from files with a corresponding C implementation.
     - [ ] `fopen`
     - [ ] `fclose`
