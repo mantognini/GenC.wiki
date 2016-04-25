@@ -16,6 +16,7 @@ This will add support for the following features:
     - [x] `fprintf` for int32
     - [x] `fprintf` for char
     - [x] `fprintf` for string
+    - [ ] Transform the API to reflect stateness.
  - [ ] Basic Scala API to read basic types from files with a corresponding C implementation.
     - [ ] `fopen`
     - [ ] `fclose`
