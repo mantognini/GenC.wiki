@@ -37,7 +37,7 @@ This will add support for the following features:
 
 ### Annex Debugging:
 
- - `run src/test/resources/regression/genc/valid/Print.scala --eval --extern` fails:
+ - [ ] `run src/test/resources/regression/genc/valid/Print.scala --eval --extern` fails:
 
    ```
 [info] [  Info  ]  - Evaluating getFileName
@@ -49,7 +49,7 @@ java.lang.RuntimeException: Nonzero exit code returned from runner: 1
 	at scala.sys.package$.error(package.scala:27)
 ```
 
- - `TypeParameters` not supported by `ScalacEvaluator`, for example:
+ - [ ] `TypeParameters` not supported by `ScalacEvaluator`, for example:
 ```
 package test
 
