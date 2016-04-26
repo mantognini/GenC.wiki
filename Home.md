@@ -48,3 +48,34 @@ This will add support for the following features:
 java.lang.RuntimeException: Nonzero exit code returned from runner: 1
 	at scala.sys.package$.error(package.scala:27)
 ```
+
+ - `TypeParameters` not supported by `ScalacEvaluator`, for example:
+```
+package test
+
+import leon.annotation._
+
+object OpionGet {
+
+  @extern // without it, no problem (but not acceptable for my true code)
+  def runOptExtern() = {
+    val opt: leon.lang.Option[Int] = leon.lang.Some[Int](42) // Option[Int] is the root of the bug
+    val x = opt.get // the bug happens when reaching this instruction
+    x
+  }
+
+  @extern
+  def myprint(x: Int): Unit = {
+    println(x)
+  }
+
+  def main() = {
+    val x = runOptExtern() // CRASH
+
+    myprint(x)
+
+    0
+  }
+
+}
+```
