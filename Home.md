@@ -49,7 +49,7 @@ java.lang.RuntimeException: Nonzero exit code returned from runner: 1
 	at scala.sys.package$.error(package.scala:27)
 ```
 
- - [ ] `TypeParameters` not supported by `ScalacEvaluator`, for example:
+ - [x] `TypeParameters` not supported by `ScalacEvaluator`, for example:
 ```
 package test
 
@@ -79,3 +79,4 @@ object OpionGet {
 
 }
 ```
+  It so happens that, because those type parameters are erased at runtime on the JVM and Leon need them, generic types declared in Leon cannot be shared at runtime between Leon's runtime mechanism and Java's. We therefore need to implement `FileOutputStream` differently for the time being.
