@@ -37,7 +37,7 @@ This will add support for the following features:
 
 ### Annex Debugging:
 
- - [ ] `run src/test/resources/regression/genc/valid/Print.scala --eval --extern` fails:
+ - [x] `run src/test/resources/regression/genc/valid/Print.scala --eval --extern` fails:
 
    ```
 [info] [  Info  ]  - Evaluating getFileName
@@ -50,33 +50,55 @@ java.lang.RuntimeException: Nonzero exit code returned from runner: 1
 ```
 
  - [x] `TypeParameters` not supported by `ScalacEvaluator`, for example:
-```
-package test
+    ```scala
+    package test
+    
+    import leon.annotation._
+    
+    object OpionGet {
 
-import leon.annotation._
+      @extern // without it, no problem (but not acceptable for my true code)
+      def runOptExtern() = {
+        val opt: leon.lang.Option[Int] = leon.lang.Some[Int](42) // Option[Int] is the root of the bug
+        val x = opt.get // the bug happens when reaching this instruction
+        x
+      }
 
-object OpionGet {
+      @extern
+      def myprint(x: Int): Unit = {
+        println(x)
+      }
 
-  @extern // without it, no problem (but not acceptable for my true code)
-  def runOptExtern() = {
-    val opt: leon.lang.Option[Int] = leon.lang.Some[Int](42) // Option[Int] is the root of the bug
-    val x = opt.get // the bug happens when reaching this instruction
-    x
-  }
+      def main() = {
+        val x = runOptExtern() // CRASH
 
-  @extern
-  def myprint(x: Int): Unit = {
-    println(x)
-  }
+        myprint(x)
 
-  def main() = {
-    val x = runOptExtern() // CRASH
+        0
+      }
 
-    myprint(x)
+    }
+    ```
+  It so happens that, because those type parameters are erased at runtime on the JVM and Leon need them, generic types declared in Leon cannot be shared at runtime between Leon's runtime mechanism and Java's. ~~We therefore need to implement `FileOutputStream` differently for the time being.~~
 
-    0
-  }
+  Instead of relying on `ScalacEvaluator`, we will from now on use the following fish function to run "natively" the scala code on the JVM:
 
-}
-```
-  It so happens that, because those type parameters are erased at runtime on the JVM and Leon need them, generic types declared in Leon cannot be shared at runtime between Leon's runtime mechanism and Java's. We therefore need to implement `FileOutputStream` differently for the time being.
+    ```fish
+    function nativeeval
+    	    # <class> <scala file> [<scala file> ...]
+            set scripts $HOME/Prog/Projects/Leon/git/leon/scripts/
+            set class $argv[1]
+            set inputs (grealpath --relative-to=$scripts $argv[2..-1] | xargs echo)
+            pushd $scripts
+            rm -r ../out-classes
+            ./scalacleon $inputs; and ./scalaleon $class
+            popd
+    end
+    ```
+
+  This however means we have to add a proper main function to our tests. The current `main()` function will be renamed into `_main()` and this code will be added to existing tests:
+
+    ```scala
+    @extern
+    def main(args: Array[String]): Unit = _main()
+    ```
