@@ -102,3 +102,11 @@ java.lang.RuntimeException: Nonzero exit code returned from runner: 1
     @extern
     def main(args: Array[String]): Unit = _main()
     ```
+
+  For compatibility purpose between Java and C, if `_main()` returns an `Int` then the corresponding main function in C will look like what follows instead of returning `0` on every run.
+
+     ```C
+     int32_t main(int32_t argc, char** argv) {
+         return _main();
+     }
+     ```
