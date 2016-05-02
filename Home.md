@@ -25,10 +25,10 @@ This will add support for the following features:
     - [ ] `fscanf` for char
     - [ ] ~~`fscanf` for string~~ (when string operations are implemented)
  - [ ] A similar API for read/write from/to stdin/stdout.
-    - [ ] `printf` for int32
-    - [ ] `printf` for char
-    - [ ] `printf` for string
-    - [ ] `scanf` for int32
+    - [x] `printf` for int32
+    - [x] `printf` for char
+    - [x] `printf` for string
+    - [x] `scanf` for int32
     - [ ] `scanf` for char
     - [ ] ~~`scanf` for string~~ (when string operations are implemented)
  - [ ] A testing suite for I/O's.
