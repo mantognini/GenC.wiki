@@ -1,16 +1,16 @@
 ## From Scala to C with Safe I/Os
 
 This will add support for the following features:
- - [x] Basic ASCII character & string literal -- no manipulation of string at this stage.
+ - [x] Basic ASCII character & string literal -- no manipulation of string at this stage:
     - [x] See [this SO question](http://stackoverflow.com/questions/9970295/life-time-of-string-literal-in-c) for lifetime of string literals.
- - [x] Facility to manually define C code implementation for a given Scala function or type.
+ - [x] Facility to manually define C code implementation for a given Scala function or type:
     - [x] Case class can be mapped with `@cCode.typedef(alias[, include])`;
     - [x] Function can be mapped with `@cCode.function(code[, includes])`;
     - [x] Function and type can be ignored with `@cCode.drop`
  - [ ] Improve translation of identifiers in C:
     - [ ] avoiding generated postfixes (e.g. `$0`) for functions and types at least in order to use them in manual C implementation; this means we have to check for uniques of names in the Scala code, at least.
     - [ ] for ambiguous names (e.g. function overloads) the `$` dollar sign should be changed to something else as it's not C99 compliant (but many compilers support it).
- - [x] Basic Scala API to write basic types to files with a corresponding C implementation, following the C99 API
+ - [x] Basic Scala API to write basic types to files with a corresponding C implementation, following the C99 API:
     - [x] `fopen`
     - [x] `fclose`
     - [x] `isOpen` (for error checking)
@@ -18,22 +18,24 @@ This will add support for the following features:
     - [x] `fprintf` for char
     - [x] `fprintf` for string
     - [x] Transform the API to reflect stateness.
- - [ ] Basic Scala API to read basic types from files with a corresponding C implementation.
+ - [ ] Basic Scala API to read basic types from files with a corresponding C implementation:
     - [ ] `fopen`
     - [ ] `fclose`
     - [ ] `isOpen` (for error checking)
     - [ ] `fscanf` for int32
     - [ ] `fscanf` for char
     - [ ] ~~`fscanf` for string~~ (when string operations are implemented)
- - [ ] A similar API for read/write from/to stdin/stdout.
+ - [ ] A similar API for read/write from/to stdin/stdout:
     - [x] `printf` for int32
     - [x] `printf` for char
     - [x] `printf` for string
     - [x] `scanf` for int32
     - [ ] `scanf` for char
     - [ ] ~~`scanf` for string~~ (when string operations are implemented)
- - [ ] A testing suite for I/O's.
- - [ ] Consider binary I/O's as well.
+ - [ ] A testing suite for I/O's:
+    - [x] read input from a file
+    - [ ] compare output with a file
+ - [ ] Consider binary I/O's as well
  - [ ] Update the documentation
 
 ### Annex Debugging:
