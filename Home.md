@@ -6,6 +6,7 @@ This will add support for the following features:
  - [x] Facility to manually define C code implementation for a given Scala function or type.
     - [x] Case class can be mapped with `@cCode.typedef(alias[, include])`;
     - [x] Function can be mapped with `@cCode.function(code[, includes])`;
+    - [x] Function and type can be ignored with `@cCode.drop`
  - [ ] Improve translation of identifiers in C:
     - [ ] avoiding generated postfixes (e.g. `$0`) for functions and types at least in order to use them in manual C implementation; this means we have to check for uniques of names in the Scala code, at least.
     - [ ] for ambiguous names (e.g. function overloads) the `$` dollar sign should be changed to something else as it's not C99 compliant (but many compilers support it).
