@@ -113,3 +113,7 @@ java.lang.RuntimeException: Nonzero exit code returned from runner: 1
          return _main();
      }
      ```
+
+ - [ ] Fix Orb test cases.
+
+    Currently Orb tests fails because `Int` is not supported by it and those tests (incorrectly?) attempt to use some function with unsupported parameters. See [here](https://github.com/epfl-lara/leon/commit/d70f658da8a03debace352d4f16ac80d9387fc17#commitcomment-17935841).
