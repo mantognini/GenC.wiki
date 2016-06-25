@@ -44,6 +44,8 @@ This will add support for the following features:
     - [ ] compare output with a file
  - [ ] Consider binary I/O's as well
  - [ ] Update the documentation
+ - [ ] :o: Miscellaneous notes for later improvements
+    - [ ] :o: Improve types for the `this` argument in methods: it should be a reference. If we assuming no chaining, this should work smoothly as we can ensure the lifetime of the object englobes the lifetime of the method invocation.
 
 ### Annex Debugging:
 
