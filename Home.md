@@ -1,6 +1,6 @@
 ## From Scala to C with Safe I/Os
 
-:o: denotes tasks that are postponed (with an optional explanation).
+:o: denotes tasks that are postponed.
 
 This will add support for the following features:
  - [x] Basic ASCII character & string literal -- no manipulation of string at this stage:
@@ -49,7 +49,11 @@ This will add support for the following features:
  - [ ] :o: Miscellaneous notes for later improvements
     - [ ] :o: Improve types for the `this` argument in methods: it should be a reference. If we assuming no chaining, this should work smoothly as we can ensure the lifetime of the object englobes the lifetime of the method invocation.
 
-### Annex Debugging:
+### Annex for Debugging:
+
+ - [ ] Fix Orb test cases.
+
+    Currently Orb tests fails because `Int` is not supported by it and those tests (incorrectly?) attempt to use some function with unsupported parameters. See [here](https://github.com/epfl-lara/leon/commit/d70f658da8a03debace352d4f16ac80d9387fc17#commitcomment-17935841).
 
  - [x] `run src/test/resources/regression/genc/valid/Print.scala --eval --extern` fails:
 
@@ -124,7 +128,3 @@ java.lang.RuntimeException: Nonzero exit code returned from runner: 1
          return _main();
      }
      ```
-
- - [ ] Fix Orb test cases.
-
-    Currently Orb tests fails because `Int` is not supported by it and those tests (incorrectly?) attempt to use some function with unsupported parameters. See [here](https://github.com/epfl-lara/leon/commit/d70f658da8a03debace352d4f16ac80d9387fc17#commitcomment-17935841).
