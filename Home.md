@@ -28,7 +28,7 @@ This will add support for the following features:
     - [x] `fclose`
     - [x] `isOpen` (for error checking)
     - [x] `fscanf` for int32
-    - [ ] `fscanf` for char
+    - [ ] :o: `fscanf` for char
     - [ ] :o: `fscanf` for string (when string operations are implemented).
     - [ ] :o: Handle parsing/EOF errors using `Option`s (when inheritance is supported).
     - [ ] :o: Add Scala implementations
@@ -37,7 +37,7 @@ This will add support for the following features:
     - [x] `printf` for char
     - [x] `printf` for string
     - [x] `scanf` for int32
-    - [ ] `scanf` for char
+    - [ ] :o: `scanf` for char
     - [ ] :o: `scanf` for string (when string operations are implemented).
     - [ ] :o: Handle parsing/EOF errors using `Option`s (when inheritance is supported).
     - [ ] :o: Fix Scala implementations: `scala.io.StdIn.read*` methods read the entire line to extract the data.
