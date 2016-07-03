@@ -24,13 +24,14 @@ This will add support for the following features:
     - [x] Transform the API to reflect stateness.
     - [ ] :o: Handle parsing/EOF errors using `Option`s (when inheritance is supported).
  - [ ] Basic Scala API to read basic types from files with a corresponding C implementation:
-    - [ ] `fopen`
-    - [ ] `fclose`
-    - [ ] `isOpen` (for error checking)
-    - [ ] `fscanf` for int32
+    - [x] `fopen`
+    - [x] `fclose`
+    - [x] `isOpen` (for error checking)
+    - [x] `fscanf` for int32
     - [ ] `fscanf` for char
     - [ ] :o: `fscanf` for string (when string operations are implemented).
     - [ ] :o: Handle parsing/EOF errors using `Option`s (when inheritance is supported).
+    - [ ] :o: Add Scala implementations
  - [ ] A similar API for read/write from/to stdin/stdout:
     - [x] `printf` for int32
     - [x] `printf` for char
@@ -39,11 +40,12 @@ This will add support for the following features:
     - [ ] `scanf` for char
     - [ ] :o: `scanf` for string (when string operations are implemented).
     - [ ] :o: Handle parsing/EOF errors using `Option`s (when inheritance is supported).
+    - [ ] :o: Fix Scala implementations: `scala.io.StdIn.read*` methods read the entire line to extract the data.
  - [ ] A testing suite for I/O's:
     - [x] read input from a file
     - [ ] compare output with a file
- - [ ] Consider binary I/O's as well
- - [ ] Update the documentation
+ - [x] Consider binary I/O's as well: √ (this is just a matter of what is written and how it is interpreted).
+ - [x] Update the documentation
  - [ ] :o: Miscellaneous notes for later improvements
     - [ ] :o: Improve types for the `this` argument in methods: it should be a reference. If we assuming no chaining, this should work smoothly as we can ensure the lifetime of the object englobes the lifetime of the method invocation.
 
