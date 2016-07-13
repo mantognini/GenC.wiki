@@ -40,7 +40,7 @@ This will add support for the following features:
     - [ ] :o: `scanf` for char
     - [ ] :o: `scanf` for string (when string operations are implemented).
     - [ ] :o: Handle parsing/EOF errors using `Option`s (when inheritance is supported).
-    - [ ] Fix Scala implementations: `scala.io.StdIn.read*` methods read the entire line to extract the data.
+    - [ ] ⚠️  Fix Scala implementations: `scala.io.StdIn.read*` methods read the entire line to extract the data.
  - [ ] A testing suite for I/O's:
     - [x] read input from a file
     - [ ] compare output with a file
