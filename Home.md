@@ -51,9 +51,15 @@ This will add support for the following features:
 
 ### Annex for Debugging:
 
- - [ ] Fix Orb test cases.
+ - [x] Fix Orb test cases.
 
     Currently Orb tests fails because `Int` is not supported by it and those tests (incorrectly?) attempt to use some function with unsupported parameters. See [here](https://github.com/epfl-lara/leon/commit/d70f658da8a03debace352d4f16ac80d9387fc17#commitcomment-17935841).
+
+    Ravi managed to fix this.
+
+ - [x] Fix Isabelle test cases.
+
+    Done -- added missing @annotations.
 
  - [x] `run src/test/resources/regression/genc/valid/Print.scala --eval --extern` fails:
 
