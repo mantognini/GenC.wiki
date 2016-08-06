@@ -31,7 +31,7 @@ This will add support for the following features:
     - [ ] :o: `fscanf` for char
     - [ ] :o: `fscanf` for string (when string operations are implemented).
     - [ ] :o: Handle parsing/EOF errors using `Option`s (when inheritance is supported).
-    - [ ] Add Scala implementations
+    - [x] Add Scala implementations
  - [ ] A similar API for read/write from/to stdin/stdout:
     - [x] `printf` for int32
     - [x] `printf` for char
@@ -40,7 +40,8 @@ This will add support for the following features:
     - [ ] :o: `scanf` for char
     - [ ] :o: `scanf` for string (when string operations are implemented).
     - [ ] :o: Handle parsing/EOF errors using `Option`s (when inheritance is supported).
-    - [ ] ⚠️  Fix Scala implementations: `scala.io.StdIn.read*` methods read the entire line to extract the data.
+    - [x] Fix Scala implementations for `leon.io.StdIn.nativeReadInt` 
+    - [ ] :o: ⚠️ Fix Scala implementations: `scala.io.StdIn.read*` methods read the entire line to extract the data.
  - [ ] A testing suite for I/O's:
     - [x] read input from a file
     - [ ] compare output with a file
