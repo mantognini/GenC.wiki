@@ -44,7 +44,8 @@ This will add support for the following features:
     - [ ] :o: ⚠️ Fix Scala implementations: `scala.io.StdIn.read*` methods read the entire line to extract the data.
  - [ ] A testing suite for I/O's:
     - [x] read input from a file
-    - [ ] compare output with a file
+    - [x] compare output with a file
+    - [ ] add complete test suite for nativeReadInt
  - [x] Consider binary I/O's as well: √ (this is just a matter of what is written and how it is interpreted).
  - [x] Update the documentation
  - [ ] :o: Miscellaneous notes for later improvements
